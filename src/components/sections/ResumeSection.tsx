@@ -4,9 +4,9 @@ import { sanitizeHref } from "@/lib/sanitize-url";
 import { FiDownload, FiExternalLink } from "react-icons/fi";
 
 const RESUME_PDF_URL =
-    "https://raw.githubusercontent.com/adityarao2005/resume/refs/heads/main/resume.pdf";
+    "https://raw.githubusercontent.com/adityarao2005/resume/refs/heads/main/swe.pdf";
 const RESUME_VIEW_URL =
-    "https://github.com/adityarao2005/resume/blob/main/resume.pdf";
+    "https://github.com/adityarao2005/resume/blob/main/swe.pdf";
 
 export default function ResumeSection() {
     const safePdfUrl = sanitizeHref(RESUME_PDF_URL);
