@@ -2,7 +2,62 @@ import { parse } from "yaml";
 import type { ResumeData } from "./types";
 
 const RESUME_YAML_URL =
-    "https://raw.githubusercontent.com/adityarao2005/resume-ci-automation/refs/heads/cv/data/resume.yaml";
+    "https://raw.githubusercontent.com/adityarao2005/resume-ci-automation/refs/heads/main/data/master.yaml";
+
+const MONTH_INDEX: Record<string, number> = {
+    jan: 0,
+    january: 0,
+    feb: 1,
+    february: 1,
+    mar: 2,
+    march: 2,
+    apr: 3,
+    april: 3,
+    may: 4,
+    jun: 5,
+    june: 5,
+    jul: 6,
+    july: 6,
+    aug: 7,
+    august: 7,
+    sep: 8,
+    sept: 8,
+    september: 8,
+    oct: 9,
+    october: 9,
+    nov: 10,
+    november: 10,
+    dec: 11,
+    december: 11,
+};
+
+function parseResumeDate(dateStr?: string): number {
+    if (!dateStr) return 0;
+    const normalized = dateStr.replace(/\(.*?\)/g, "").trim().toLowerCase();
+    if (normalized.includes("present") || normalized.includes("current")) {
+        return Number.MAX_SAFE_INTEGER;
+    }
+
+    const parts = normalized.split(/\s+/);
+    if (parts.length >= 2) {
+        const month = MONTH_INDEX[parts[0]];
+        const year = Number.parseInt(parts[1], 10);
+        if (month !== undefined && !Number.isNaN(year)) {
+            return year * 12 + month;
+        }
+    }
+
+    const yearOnly = Number.parseInt(normalized, 10);
+    return Number.isNaN(yearOnly) ? 0 : yearOnly * 12;
+}
+
+function sortByDateDesc<T extends { start_date: string; end_date: string }>(items: T[]): T[] {
+    return [...items].sort((a, b) => {
+        const endDiff = parseResumeDate(b.end_date) - parseResumeDate(a.end_date);
+        if (endDiff !== 0) return endDiff;
+        return parseResumeDate(b.start_date) - parseResumeDate(a.start_date);
+    });
+}
 
 export async function fetchResumeData(): Promise<ResumeData> {
     const res = await fetch(RESUME_YAML_URL);
@@ -10,7 +65,15 @@ export async function fetchResumeData(): Promise<ResumeData> {
         throw new Error(`Failed to fetch resume data: ${res.statusText}`);
     }
     const text = await res.text();
-    return parse(text) as ResumeData;
+    const data = parse(text) as ResumeData;
+
+    return {
+        ...data,
+        education: sortByDateDesc(data.education ?? []),
+        experiences: sortByDateDesc(data.experiences ?? []),
+        projects: sortByDateDesc(data.projects ?? []),
+        extra_curriculars: sortByDateDesc(data.extra_curriculars ?? []),
+    };
 }
 
 /** Get the list of art image paths from the public/images/art directory */
