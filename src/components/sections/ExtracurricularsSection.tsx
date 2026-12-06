@@ -1,6 +1,7 @@
 import type { ExtraCurricular } from "@/lib/types";
 import SectionWrapper from "@/components/SectionWrapper";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import FormattedText from "@/components/FormattedText";
 import { FiUsers } from "react-icons/fi";
 
 interface ExtracurricularsSectionProps {
@@ -52,7 +53,9 @@ export default function ExtracurricularsSection({
                                                     className="flex items-start gap-2 text-sm text-muted"
                                                 >
                                                     <span className="text-accent mt-1 shrink-0">▸</span>
-                                                    <span>{detail}</span>
+                                                    <span>
+                                                        <FormattedText text={detail} />
+                                                    </span>
                                                 </li>
                                             ))}
                                         </ul>

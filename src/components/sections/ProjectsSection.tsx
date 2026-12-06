@@ -2,6 +2,7 @@ import type { Project } from "@/lib/types";
 import { sanitizeHref } from "@/lib/sanitize-url";
 import SectionWrapper from "@/components/SectionWrapper";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import FormattedText from "@/components/FormattedText";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
 
 interface ProjectsSectionProps {
@@ -76,7 +77,9 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                                 {project.details.map((detail, di) => (
                                     <li key={di} className="flex items-start gap-2">
                                         <span className="text-accent mt-1 shrink-0">▸</span>
-                                        <span>{detail}</span>
+                                        <span>
+                                            <FormattedText text={detail} />
+                                        </span>
                                     </li>
                                 ))}
                             </ul>

@@ -2,6 +2,7 @@ import type { Experience } from "@/lib/types";
 import { sanitizeHref } from "@/lib/sanitize-url";
 import SectionWrapper from "@/components/SectionWrapper";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import FormattedText from "@/components/FormattedText";
 import { FiExternalLink } from "react-icons/fi";
 
 interface ExperienceSectionProps {
@@ -83,27 +84,31 @@ export default function ExperienceSection({ experiences }: ExperienceSectionProp
                                                 {exp.details.map((detail, di) => (
                                                     <li key={di} className="flex items-start gap-2">
                                                         {!isLeft && <span className="text-accent mt-1 shrink-0">▸</span>}
-                                                        <span className={isLeft ? "md:ml-auto" : ""}>{detail}</span>
+                                                        <span className={isLeft ? "md:ml-auto" : ""}>
+                                                            <FormattedText text={detail} />
+                                                        </span>
                                                         {isLeft && <span className="text-accent mt-1 shrink-0 hidden md:block">◂</span>}
                                                     </li>
                                                 ))}
                                             </ul>
 
-                                            <div className={`flex flex-wrap gap-2 mt-4 ${isLeft ? "md:justify-end" : ""}`}>
-                                                {exp.skills.slice(0, 6).map((skill) => (
-                                                    <span
-                                                        key={skill}
-                                                        className="px-2.5 py-1 text-xs bg-accent/5 text-accent/80 rounded-md border border-accent/10"
-                                                    >
-                                                        {skill}
-                                                    </span>
-                                                ))}
-                                                {exp.skills.length > 6 && (
-                                                    <span className="px-2.5 py-1 text-xs text-muted">
-                                                        +{exp.skills.length - 6} more
-                                                    </span>
-                                                )}
-                                            </div>
+                                            {exp.skills && exp.skills.length > 0 && (
+                                                <div className={`flex flex-wrap gap-2 mt-4 ${isLeft ? "md:justify-end" : ""}`}>
+                                                    {exp.skills.slice(0, 6).map((skill) => (
+                                                        <span
+                                                            key={skill}
+                                                            className="px-2.5 py-1 text-xs bg-accent/5 text-accent/80 rounded-md border border-accent/10"
+                                                        >
+                                                            {skill}
+                                                        </span>
+                                                    ))}
+                                                    {exp.skills.length > 6 && (
+                                                        <span className="px-2.5 py-1 text-xs text-muted">
+                                                            +{exp.skills.length - 6} more
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
 

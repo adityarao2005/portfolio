@@ -1,6 +1,7 @@
 import type { Education } from "@/lib/types";
 import SectionWrapper from "@/components/SectionWrapper";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import FormattedText from "@/components/FormattedText";
 import { FiAward } from "react-icons/fi";
 
 interface EducationSectionProps {
@@ -36,7 +37,10 @@ export default function EducationSection({ education }: EducationSectionProps) {
                                     {edu.gpa && (
                                         <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent/5 border border-accent/10">
                                             <span className="text-sm font-medium text-accent">
-                                                {edu.gpa}
+                                                <FormattedText
+                                                    text={edu.gpa}
+                                                    boldClassName="font-bold text-accent"
+                                                />
                                             </span>
                                         </div>
                                     )}

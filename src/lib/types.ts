@@ -17,7 +17,7 @@ export interface Experience {
     end_date: string;
     location: string;
     details: string[];
-    skills: string[];
+    skills?: string[];
 }
 
 export interface Project {

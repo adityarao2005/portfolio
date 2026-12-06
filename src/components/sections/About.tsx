@@ -1,6 +1,7 @@
 import type { ResumeData } from "@/lib/types";
 import SectionWrapper from "@/components/SectionWrapper";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import FormattedText from "@/components/FormattedText";
 import { FiMapPin, FiBriefcase, FiBook } from "react-icons/fi";
 
 interface AboutProps {
@@ -26,7 +27,11 @@ export default function About({ data }: AboutProps) {
                             I&apos;m <span className="text-foreground font-semibold">{data.name}</span>,
                             a passionate Software Engineering student at{" "}
                             <span className="text-accent font-medium">McMaster University</span> with a{" "}
-                            <span className="text-foreground">{data.education[0]?.gpa}</span>.
+                            <span className="text-foreground">
+                                {data.education[0]?.gpa && (
+                                    <FormattedText text={data.education[0].gpa} />
+                                )}
+                            </span>.
                         </p>
                         <p>
                             I love building things that solve real problems — from modernizing legacy enterprise
